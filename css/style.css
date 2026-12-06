@@ -1,0 +1,428 @@
+/*
+ * yejiniemich.github.io
+ * Layout based on cd-hong.github.io, which is inspired by Mina Lee's site
+ * (minalee-research.github.io) and built on Daniel R. Jiang's template
+ * (github.com/danielrjiang/drj-webpage-design).
+ *
+ * Palette ("Easy To Read" scheme) on a #EEEEEE background.
+ * Contrast ratios against #EEEEEE (WCAG):
+ *   Phantom #594E74  6.5:1  -> accent text (links, active tab), headings accent bar
+ *   Gumbo   #79A6A4  2.3:1  -> decoration only (underlines, hover bars), never body text
+ *   Naked   #E6BDA1  1.5:1  -> currently unused
+ *   Bright Nude #FAE0CF     -> selection / chip backgrounds
+ */
+
+:root {
+    --bright-nude: #FAE0CF;
+    --naked: #E6BDA1;
+    --phantom: #594E74;
+    --gumbo: #79A6A4;
+
+    --bg: #EEEEEE;
+    --ink: #1a1a1a;
+    --text-muted: #555555;   /* 6.4:1 on --bg */
+    --text-faint: #6b6470;   /* 4.9:1 on --bg */
+    --rule: #d6d3d8;
+
+    --font-serif: 'Source Serif 4', Georgia, 'Noto Serif KR', serif;
+    --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+
+    --max-width: 900px;
+    --pad-x: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px; /* keep anchored headings below the sticky nav */
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--bright-nude);
+}
+
+a {
+    color: var(--phantom);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+a:hover {
+    border-bottom-color: var(--gumbo);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(238, 238, 238, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+}
+
+.site-nav__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+    min-height: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+}
+
+.site-nav__logo {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.site-nav__logo:hover {
+    border-bottom-color: transparent;
+    color: var(--phantom);
+}
+
+.site-nav__links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav__links a {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav__links a:hover {
+    color: var(--phantom);
+    border-bottom-color: var(--gumbo);
+}
+
+.site-nav__links a[aria-current="page"] {
+    color: var(--phantom);
+}
+
+/* Accent rule under the nav on inner pages (like the Teaching page) */
+.page-accent {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+}
+
+.page-accent::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: var(--phantom);
+}
+
+/* ==========================================================================
+   Bio
+   ========================================================================== */
+
+.bio {
+    padding: 2.25rem 0 1rem;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    column-gap: 2.5rem;
+    align-items: start;
+}
+
+.bio-photo-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.bio-photo {
+    width: 100%;                  /* fill the photo column */
+    aspect-ratio: 53.98 / 85.6;   /* ISO/IEC 7810 ID-1 (credit card), portrait */
+    object-fit: cover;
+    object-position: center 20%;  /* keep the face in frame when the photo is cropped */
+    border-radius: 4px;
+    display: block;
+}
+
+.contact-info-block {
+    margin-top: 0.4rem;
+}
+
+.contact-info-line {
+    margin: 0 0 0.2rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.contact-info-line .label {
+    display: inline-block;
+    min-width: 4.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.bio-name {
+    font-family: var(--font-serif);
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0.2rem 0 0.6rem;
+}
+
+.bio-text p {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    text-align: justify;
+    hyphens: manual;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.section {
+    padding: 2rem 0 0.5rem;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 0 0 1.1rem;
+    padding-left: 0.65rem;
+    border-left: 3px solid var(--phantom);
+    line-height: 1.2;
+}
+
+.subsection-title {
+    margin: 1.4rem 0 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.subsection-title:first-of-type {
+    margin-top: 0.2rem;
+}
+
+.section-note {
+    margin: -0.4rem 0 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+}
+
+/* News (and any "date + text" list) */
+.news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.news-item {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+}
+
+.news-date {
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding-top: 0.1rem;
+}
+
+/* Wider date column for date ranges (education, awards) */
+.news-list--wide .news-item {
+    grid-template-columns: 10.5rem 1fr;
+}
+
+/* Papers / projects / courses */
+.paper {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.paper:last-child {
+    border-bottom: none;
+}
+
+.paper-title {
+    margin: 0 0 0.15rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.paper-authors {
+    margin: 0 0 0.15rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.paper-authors strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.paper-venue {
+    margin: 0 0 0.15rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.paper-badge {
+    margin: 0.35rem 0 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    background: var(--bright-nude);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.paper-desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.paper-presentations {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.paper-presentations .label {
+    font-style: italic;
+    color: var(--text-faint);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* Inner page heading (Teaching) */
+.page-header {
+    padding: 2rem 0 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Page bottom / helpers
+   ========================================================================== */
+
+main {
+    padding-bottom: 4rem;
+}
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    body {
+        font-size: 16px;
+    }
+
+    /* Nav: logo on its own row, tabs below it */
+    .site-nav__inner {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+    }
+
+    .site-nav__links {
+        flex-wrap: wrap;
+        margin-left: -0.6rem;
+    }
+
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* No photo on mobile */
+    .bio-photo-col {
+        display: none;
+    }
+
+    .bio-text p {
+        text-align: left;
+    }
+
+    .contact-info-line {
+        white-space: normal;
+    }
+
+    .news-item,
+    .news-list--wide .news-item {
+        grid-template-columns: 1fr;
+        row-gap: 0.1rem;
+    }
+}
