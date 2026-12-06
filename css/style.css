@@ -4,25 +4,22 @@
  * (minalee-research.github.io) and built on Daniel R. Jiang's template
  * (github.com/danielrjiang/drj-webpage-design).
  *
- * Palette ("Easy To Read" scheme) on a #EEEEEE background.
+ * Accent colors: University of Michigan Maize and Blue on a #EEEEEE background.
  * Contrast ratios against #EEEEEE (WCAG):
- *   Phantom #594E74  6.5:1  -> accent text (links, active tab), headings accent bar
- *   Gumbo   #79A6A4  2.3:1  -> decoration only (underlines, hover bars), never body text
- *   Naked   #E6BDA1  1.5:1  -> currently unused
- *   Bright Nude #FAE0CF     -> selection / chip backgrounds
+ *   Blue  #00274C  13.0:1 -> links, active tab, text accents
+ *   Maize #FFCB05  1.3:1  -> decoration only (heading bars, hover underline,
+ *                            selection, badges with blue text), never body text
  */
 
 :root {
-    --bright-nude: #FAE0CF;
-    --naked: #E6BDA1;
-    --phantom: #594E74;
-    --gumbo: #79A6A4;
+    --maize: #FFCB05;
+    --blue: #00274C;
 
     --bg: #EEEEEE;
     --ink: #1a1a1a;
     --text-muted: #555555;   /* 6.4:1 on --bg */
-    --text-faint: #6b6470;   /* 4.9:1 on --bg */
-    --rule: #d6d3d8;
+    --text-faint: #666666;   /* 4.9:1 on --bg */
+    --rule: #d4d4d4;
 
     --font-serif: 'Source Serif 4', Georgia, 'Noto Serif KR', serif;
     --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
@@ -53,18 +50,19 @@ body {
 }
 
 ::selection {
-    background: var(--bright-nude);
+    background: var(--maize);
+    color: var(--blue);
 }
 
 a {
-    color: var(--phantom);
+    color: var(--blue);
     text-decoration: none;
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 a:hover {
-    border-bottom-color: var(--gumbo);
+    border-bottom-color: var(--maize);
 }
 
 .container {
@@ -107,7 +105,7 @@ a:hover {
 
 .site-nav__logo:hover {
     border-bottom-color: transparent;
-    color: var(--phantom);
+    color: var(--blue);
 }
 
 .site-nav__links {
@@ -130,12 +128,12 @@ a:hover {
 }
 
 .site-nav__links a:hover {
-    color: var(--phantom);
-    border-bottom-color: var(--gumbo);
+    color: var(--blue);
+    border-bottom-color: var(--maize);
 }
 
 .site-nav__links a[aria-current="page"] {
-    color: var(--phantom);
+    color: var(--blue);
 }
 
 /* Accent rule under the nav on inner pages (like the Teaching page) */
@@ -149,7 +147,7 @@ a:hover {
     content: "";
     display: block;
     height: 3px;
-    background: var(--phantom);
+    background: var(--blue);
 }
 
 /* ==========================================================================
@@ -240,7 +238,7 @@ a:hover {
     letter-spacing: 0.01em;
     margin: 0 0 1.1rem;
     padding-left: 0.65rem;
-    border-left: 3px solid var(--phantom);
+    border-left: 4px solid var(--maize);
     line-height: 1.2;
 }
 
@@ -338,8 +336,8 @@ a:hover {
     display: inline-block;
     padding: 0.05rem 0.6rem;
     border-radius: 999px;
-    background: var(--bright-nude);
-    color: var(--ink);
+    background: var(--maize);
+    color: var(--blue);
     font-size: 0.78rem;
     font-weight: 600;
 }
